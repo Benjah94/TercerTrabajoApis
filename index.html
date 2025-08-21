@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokedex JS</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: radial-gradient(circle at 60% 20%, #ffb347 0%, #ff5733 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .logo {
+      margin-top: 16px;
+      width: 350px;
+      max-width: 90vw;
+      display: block;
+    }
+    h1 {
+      margin: 12px 0 8px 0;
+      font-size: 3rem;
+      color: #fff;
+      text-align: center;
+      font-weight: 300;
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      width: 420px;
+      max-width: 95vw;
+      margin: 14px 0 6px 0;
+    }
+    .search-bar input {
+      flex: 1;
+      border-radius: 8px;
+      border: none;
+      padding: 14px 14px 14px 22px;
+      font-size: 1.2rem;
+      outline: none;
+    }
+    .search-icono {
+      font-size: 1.3rem;
+      margin-left: -30px;
+      cursor: pointer;
+      color: #333;
+      z-index: 1;
+    }
+    .subtitle {
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      text-shadow: 0 1px 4px #e05c1b;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 220px);
+      gap: 16px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .card {
+      background: #f5f5f5;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #d65c1b1a;
+      padding: 22px 0 18px 0;
+      text-align: center;
+      font-size: 2rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.1s;
+    }
+    .card:hover { transform: translateY(-3px) scale(1.03); }
+    .poke-img {
+      width: 66px;
+      height: 66px;
+      margin-bottom: 12px;
+      image-rendering: pixelated;
+    }
+    .poke-name {
+      font-size: 1.55rem;
+      margin-top: 4px;
+      color: #222;
+    }
+    .sandbox-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 10;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: repeat(2, 170px); }
+      .logo { width: 210px; }
+    }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .search-bar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <img class="logo" src="https://raw.githubusercontent.com/PokeAPI/media/master/logo/pokeapi_256.png" alt="Pokémon Logo">
+  <h1>Pokedex JS</h1>
+  <div class="search-bar">
+    <input id="searchInput" type="text" placeholder="Search about a pokemon using name or pokedex number">
+    <span class="search-icon" id="searchBtn">&#128269;</span>
+  </div>
+  <div class="subtitle">Insira o nome ou numero do Pokemon em letras minúsculas</div>
+  <div class="grid" id="pokedexGrid"></div>
+  <button class="sandbox-btn" onclick="alert('Open Sandbox!')">Open Sandbox</button>
+  <script src="Benja.js"></script>
+</body>
+</html>
